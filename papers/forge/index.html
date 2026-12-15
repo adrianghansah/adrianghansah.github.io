@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/style.css?v=3">
+  <link rel="stylesheet" href="static/css/style.css?v=4">
 </head>
 <body>
 
@@ -203,21 +203,25 @@
         </figcaption>
       </figure>
 
-      <h3>Diverse real-world locomotion</h3>
-      <p class="lead">
-        The policy was trained only on flat ground and still handles grass, slopes, and sand. All clips except the
-        night sprint use the same two policies.
-      </p>
-      <div class="gallery">
-        <figure>
+      <h3>High-speed running</h3>
+      <figure>
+        <div class="video-frame">
           <video controls muted loop playsinline preload="none" poster="static/videos/running_night.jpg" data-autoplay>
             <source src="static/videos/running_night.mp4" type="video/mp4">
           </video>
-          <figcaption>
-            Night sprint at over 3.0&nbsp;m/s
-            <span class="note">Uses a separate ROM and FOM policy pair, also trained with FORGE.</span>
-          </figcaption>
-        </figure>
+        </div>
+        <figcaption>
+          Running at over 3.0&nbsp;m/s. This run uses a separate ROM and FOM policy pair, also trained with FORGE; all
+          other results on this page use the single pair described above.
+        </figcaption>
+      </figure>
+
+      <h3>Diverse real-world locomotion</h3>
+      <p class="lead">
+        The policy was trained only on flat ground and still handles grass, slopes, and sand. All clips use the same
+        two policies.
+      </p>
+      <div class="gallery">
         <figure>
           <video muted loop playsinline preload="none" poster="static/videos/running_outdoor.jpg" data-autoplay>
             <source src="static/videos/running_outdoor.mp4" type="video/mp4">

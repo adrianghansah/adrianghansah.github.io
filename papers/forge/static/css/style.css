@@ -214,11 +214,13 @@ figure.split figcaption { grid-column: 1 / -1; margin-top: 0; }
 }
 
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  --cols: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 18px;
 }
-.gallery figure { margin: 0; }
+.gallery figure { margin: 0; flex: 0 0 calc((100% - (var(--cols) - 1) * 18px) / var(--cols)); }
 .gallery video {
   aspect-ratio: 16 / 9;
   object-fit: cover;
@@ -226,8 +228,6 @@ figure.split figcaption { grid-column: 1 / -1; margin-top: 0; }
   background: #000;
 }
 .gallery figcaption { margin-top: 8px; font-weight: 500; color: var(--text); }
-.gallery figcaption .note { display: block; margin-top: 2px; font-weight: 400; font-size: 0.85rem; color: var(--muted); }
-
 /* BibTeX */
 
 .bibtex { position: relative; }
@@ -269,9 +269,9 @@ footer {
   section { padding: 40px 0; }
   .stats .container { grid-template-columns: repeat(2, 1fr); }
   .cards, figure.split { grid-template-columns: 1fr; }
-  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .gallery { --cols: 2; }
 }
 
 @media (max-width: 520px) {
-  .gallery { grid-template-columns: 1fr; }
+  .gallery { --cols: 1; }
 }
