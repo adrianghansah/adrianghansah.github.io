@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>H-RO-MPC: Hierarchical Reduced-Order Model Predictive Control for Robust Locomotion on Humanoid Robots</title>
+  <meta name="description" content="A hierarchical reduced-order MPC framework for humanoid locomotion that couples ALIP step planning with a decomposed SRB mid-level controller. Humanoids 2025.">
+  <meta name="author" content="Adrian B. Ghansah, Sergio A. Esteban, Aaron D. Ames">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="H-RO-MPC: Hierarchical Reduced-Order MPC for Robust Humanoid Locomotion">
+  <meta property="og:description" content="ALIP step planning at 40 Hz and DSRB-MPC at 500 Hz on the Unitree G1, with adaptive step timing and upper-body control for push recovery and terrain traversal. Humanoids 2025.">
+  <link rel="canonical" href="https://ghansah.org/papers/hrompc/">
+  <meta property="og:url" content="https://ghansah.org/papers/hrompc/">
+  <meta property="og:image" content="https://ghansah.org/papers/hrompc/static/images/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<a class="home-link" href="/">&larr; Adrian B. Ghansah</a>
+
+<header class="hero">
+  <div class="container narrow">
+    <p class="venue">IEEE-RAS Humanoids 2025</p>
+    <h1 class="title">H-RO-MPC</h1>
+    <p class="subtitle"><strong>H</strong>ierarchical <strong>R</strong>educed-<strong>O</strong>rder <strong>M</strong>odel <strong>P</strong>redictive <strong>C</strong>ontrol for Robust Locomotion on Humanoid Robots</p>
+
+    <ul class="authors">
+      <li><a href="/">Adrian B. Ghansah</a></li>
+      <li><a href="https://estebanengineering.com/">Sergio A. Esteban</a></li>
+      <li><a href="https://ames.caltech.edu/">Aaron D. Ames</a></li>
+    </ul>
+    <ul class="affiliations">
+      <li>California Institute of Technology</li>
+    </ul>
+
+    <nav class="links">
+      <a class="btn" href="https://arxiv.org/pdf/2509.04722">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+        Paper
+      </a>
+      <a class="btn" href="https://arxiv.org/abs/2509.04722">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>
+        arXiv
+      </a>
+      <a class="btn" href="#video">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/></svg>
+        Video
+      </a>
+      <a class="btn" href="static/pdfs/poster.pdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Poster
+      </a>
+      <a class="btn" href="#bibtex">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4H7zM7 11c0 3-1 5-3 6M15 7h4v4h-4zM15 11c0 3-1 5-3 6"/></svg>
+        BibTeX
+      </a>
+    </nav>
+  </div>
+
+  <div class="container wide">
+    <figure class="teaser">
+      <video autoplay muted loop playsinline preload="auto" poster="static/videos/teaser.jpg">
+        <source src="static/videos/teaser.mp4" type="video/mp4">
+      </video>
+      <figcaption>
+        A hierarchical reduced-order MPC stack recovers from pushes and walks across grass, pavement, and uneven gym
+        mats on a Unitree G1, with the full controller running on the robot's onboard mini-PC.
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+  <section class="stats">
+    <div class="container">
+      <div class="stat"><span class="value">40<small> Hz</small></span><span class="label">High-level ALIP planner</span></div>
+      <div class="stat"><span class="value">500<small> Hz</small></span><span class="label">Mid-level DSRB-MPC</span></div>
+      <div class="stat"><span class="value">+36<small>%</small></span><span class="label">Push-recovery success</span></div>
+      <div class="stat"><span class="value">Onboard</span><span class="label">Full stack on the mini-PC</span></div>
+    </div>
+  </section>
+
+  <section id="abstract">
+    <div class="container narrow">
+      <h2>Abstract</h2>
+      <p>
+        As humanoid robots enter real-world environments, ensuring robust locomotion across diverse environments is
+        crucial. This paper presents a computationally efficient hierarchical control framework for humanoid robot
+        locomotion based on reduced-order models, enabling versatile step planning and incorporating arm and torso
+        dynamics to better stabilize the walking. At the high level, we use the step-to-step dynamics of the ALIP model
+        to simultaneously optimize over step periods, step lengths, and ankle torques via nonlinear MPC. The ALIP
+        trajectories are used as references to a linear MPC framework that extends the standard SRB-MPC to also include
+        simplified arm and torso dynamics. We validate the performance of our approach through simulation and hardware
+        experiments on the Unitree G1 humanoid robot. In the proposed framework the high-level step planner runs at
+        40&nbsp;Hz and the mid-level MPC at 500&nbsp;Hz using the onboard mini-PC. Adaptive step timing increased the
+        push recovery success rate by 36%, and the upper body control improved the yaw disturbance rejection. We also
+        demonstrate robust locomotion across diverse indoor and outdoor terrains, including grass, stone pavement, and
+        uneven gym mats.
+      </p>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="container">
+      <h2>Video</h2>
+      <div class="video-frame">
+        <video controls muted playsinline preload="metadata" poster="static/videos/experiments.jpg" data-autoplay>
+          <source src="static/videos/experiments.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="container narrow">
+      <h2>Method</h2>
+      <p>
+        Full-order model predictive control is too expensive to run at the rates needed for humanoid locomotion, while
+        purely reduced-order controllers ignore the upper body. H-RO-MPC splits the problem into two layers that both
+        stay reduced-order: an ALIP planner that chooses the next steps, and a decomposed single rigid body (DSRB)
+        controller that tracks those references while actuating the arms and torso.
+      </p>
+    </div>
+
+    <div class="container">
+      <figure class="compact">
+        <img src="static/images/architecture.jpg" alt="Control diagram: ALIP NMPC generates a step plan, which becomes an SRB reference for DSRB-MPC; joint commands are sent to the robot." loading="lazy">
+        <figcaption>
+          Nonlinear MPC on the ALIP step-to-step dynamics produces a step plan. That plan becomes a reference for a
+          linear DSRB-MPC that optimizes ground-reaction forces and upper-body outputs, which a joint mapper turns into
+          joint commands.
+        </figcaption>
+      </figure>
+
+      <div class="cards">
+        <article class="card">
+          <span class="tag">High level</span>
+          <h3>ALIP step planning</h3>
+          <ul>
+            <li>Nonlinear MPC on the step-to-step dynamics of the ALIP model.</li>
+            <li>Jointly optimizes step periods, step lengths, and ankle torques.</li>
+            <li>Adaptive step timing improves push recovery without a separate mode switch.</li>
+            <li>Runs at 40&nbsp;Hz on the onboard mini-PC.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">Mid level</span>
+          <h3>DSRB-MPC</h3>
+          <ul>
+            <li>Extends standard SRB-MPC by decomposing the body into legs, torso, and arms.</li>
+            <li>Optimizes ground-reaction forces together with upper-body outputs.</li>
+            <li>Arm motion is constrained to a linear trajectory so the MPC stays linear.</li>
+            <li>Runs at 500&nbsp;Hz and feeds a joint mapper for hardware commands.</li>
+          </ul>
+        </article>
+      </div>
+
+      <figure class="split">
+        <img src="static/images/dsrb.jpg" alt="Decomposed single rigid body model with legs, torso, and arms." loading="lazy">
+        <div class="video-frame">
+          <video muted loop playsinline preload="none" poster="static/videos/dsrb_arms.jpg" data-autoplay>
+            <source src="static/videos/dsrb_arms.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          The nominal SRB lumps the whole robot into one body. Decomposing it into legs, torso, and arms lets the
+          controller generate internal forces and moments that stabilize walking, while a linear arm trajectory keeps
+          the MPC problem linear.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="container">
+      <h2>Results</h2>
+
+      <h3>Push recovery</h3>
+      <p class="lead">
+        Hardware pushes in the sagittal and frontal planes make the robot adapt both step timing and step length before
+        returning to its nominal gait.
+      </p>
+      <figure class="split">
+        <div class="video-frame">
+          <video muted loop playsinline preload="none" poster="static/videos/sagittal.jpg" data-autoplay>
+            <source src="static/videos/sagittal.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-frame">
+          <video muted loop playsinline preload="none" poster="static/videos/frontal.jpg" data-autoplay>
+            <source src="static/videos/frontal.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          Sagittal and frontal push-recovery experiments on the Unitree G1.
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="static/images/gait_tiles.jpg" alt="Gait tiles showing step timing and length adaptation during push recovery." loading="lazy">
+        <figcaption>
+          Gait tiles showing how step timing and step length adapt during push recovery.
+        </figcaption>
+      </figure>
+
+      <h3>Terrain traversal</h3>
+      <p class="lead">
+        The same onboard stack walks outdoors and indoors without retuning. State estimation fuses IMU data with VIO
+        from an Intel RealSense T265.
+      </p>
+      <div class="gallery">
+        <figure>
+          <video muted loop playsinline preload="none" poster="static/videos/grass.jpg" data-autoplay>
+            <source src="static/videos/grass.mp4" type="video/mp4">
+          </video>
+          <figcaption>Grass</figcaption>
+        </figure>
+        <figure>
+          <video muted loop playsinline preload="none" poster="static/videos/pavement.jpg" data-autoplay>
+            <source src="static/videos/pavement.mp4" type="video/mp4">
+          </video>
+          <figcaption>Stone pavement</figcaption>
+        </figure>
+        <figure>
+          <video muted loop playsinline preload="none" poster="static/videos/indoor_grass.jpg" data-autoplay>
+            <source src="static/videos/indoor_grass.mp4" type="video/mp4">
+          </video>
+          <figcaption>Indoor grass</figcaption>
+        </figure>
+        <figure>
+          <video muted loop playsinline preload="none" poster="static/videos/gym_mats.jpg" data-autoplay>
+            <source src="static/videos/gym_mats.mp4" type="video/mp4">
+          </video>
+          <figcaption>Uneven gym mats</figcaption>
+        </figure>
+      </div>
+
+      <h3>Robustness analysis</h3>
+      <figure class="split">
+        <img src="static/images/yaw.jpg" alt="Yaw recovery comparison between SRB-MPC and DSRB-MPC." loading="lazy">
+        <img src="static/images/robustness.jpg" alt="Push recovery success rates for fixed versus adaptive step timing." loading="lazy">
+        <figcaption>
+          Left: after a yaw disturbance on the torso, DSRB-MPC recovers faster than SRB-MPC. Right: adaptive step timing
+          raises the push-recovery success rate by 36% over a fixed step period.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="bibtex">
+    <div class="container narrow">
+      <h2>BibTeX</h2>
+      <div class="bibtex">
+        <button class="copy" type="button" aria-label="Copy BibTeX">Copy</button>
+<pre><code>@inproceedings{ghansah2025hierarchical,
+  title     = {Hierarchical Reduced-Order Model Predictive Control for
+               Robust Locomotion on Humanoid Robots},
+  author    = {Ghansah, Adrian B. and Esteban, Sergio A. and Ames, Aaron D.},
+  booktitle = {2025 IEEE-RAS 24th International Conference on Humanoid Robots (Humanoids)},
+  year      = {2025}
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container narrow">
+    <p><a href="/">Adrian B. Ghansah</a> &middot; California Institute of Technology</p>
+  </div>
+</footer>
+
+<script src="static/js/main.js"></script>
+</body>
+</html>
