@@ -191,6 +191,29 @@ figure.split {
 }
 figure.split figcaption { grid-column: 1 / -1; margin-top: 0; }
 
+figure.split.contain {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 28px;
+}
+figure.split.contain img {
+  width: auto;
+  max-width: 100%;
+  max-height: 280px;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.video-frame iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
 .cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -220,6 +243,7 @@ figure.split figcaption { grid-column: 1 / -1; margin-top: 0; }
   justify-content: center;
   gap: 18px;
 }
+.gallery.two { --cols: 2; }
 .gallery figure { margin: 0; flex: 0 0 calc((100% - (var(--cols) - 1) * 18px) / var(--cols)); }
 .gallery video {
   aspect-ratio: 16 / 9;

@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/style.css">
+  <link rel="stylesheet" href="static/css/style.css?v=2">
 </head>
 <body>
 
@@ -52,10 +52,6 @@
       <a class="btn" href="#video">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/></svg>
         Video
-      </a>
-      <a class="btn" href="https://vimeo.com/924420841">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        Vimeo
       </a>
       <a class="btn" href="#bibtex">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4H7zM7 11c0 3-1 5-3 6M15 7h4v4h-4zM15 11c0 3-1 5-3 6"/></svg>
@@ -112,9 +108,11 @@
     <div class="container">
       <h2>Video</h2>
       <div class="video-frame">
-        <video controls muted playsinline preload="metadata" poster="static/videos/experiments.jpg" data-autoplay>
-          <source src="static/videos/experiments.mp4" type="video/mp4">
-        </video>
+        <iframe
+          src="https://player.vimeo.com/video/924420841"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowfullscreen
+          title="Dynamic Walking on Highly Underactuated Point Foot Humanoids"></iframe>
       </div>
     </div>
   </section>
@@ -163,12 +161,12 @@
         </article>
       </div>
 
-      <figure class="split">
-        <img src="static/images/hlip_nominal.jpg" alt="HLIP model: horizontal COM position and velocity relative to the stance foot." loading="lazy">
-        <img src="static/images/hlip_impact.jpg" alt="HLIP impact map connecting consecutive single-support phases." loading="lazy">
+      <figure class="split contain">
+        <img src="static/images/hlip.jpg" alt="HLIP model: horizontal COM position and velocity relative to the stance foot." loading="lazy">
+        <img src="static/images/blending.jpg" alt="Swing-foot trajectory blending in the sagittal and frontal planes from the current foot position to the HLIP step length." loading="lazy">
         <figcaption>
-          The HLIP model treats the robot as a point mass at fixed height and regulates the pre-impact COM state through
-          step length, using period-1 orbits sagittally and period-2 orbits laterally.
+          Left: the HLIP model regulates the underactuated COM through step length. Right: nominal HZD swing-foot
+          trajectories are blended online to the regulated step lengths in both the sagittal and frontal planes.
         </figcaption>
       </figure>
     </div>
@@ -177,80 +175,36 @@
   <section id="results">
     <div class="container">
       <h2>Results</h2>
-
-      <h3>Sim-to-real gait tracking</h3>
       <p class="lead">
-        Nominal HZD gaits transfer from MuJoCo to hardware on ADAM, a 0.95&nbsp;m, 15&nbsp;kg, 20-DoF point-foot humanoid.
+        Hardware experiments on ADAM, a 0.95&nbsp;m, 15&nbsp;kg, 20-DoF point-foot humanoid: velocity tracking, push
+        recovery, and locomotion over uneven terrain up to 0.11&nbsp;m.
       </p>
-      <figure>
-        <img src="static/images/gait_tiles.jpg" alt="Gait tiles comparing simulated HZD walking (top) with hardware realization on ADAM (bottom)." loading="lazy">
-        <figcaption>
-          Top: a nominal HZD gait in simulation. Bottom: the same gait tracked on hardware.
-        </figcaption>
-      </figure>
-      <figure class="split">
-        <div class="video-frame">
+      <div class="gallery two">
+        <figure>
           <video muted loop playsinline preload="none" poster="static/videos/walking.jpg" data-autoplay>
             <source src="static/videos/walking.mp4" type="video/mp4">
           </video>
-        </div>
-        <div class="video-frame">
+          <figcaption>Walking</figcaption>
+        </figure>
+        <figure>
           <video muted loop playsinline preload="none" poster="static/videos/first_walk.jpg" data-autoplay>
             <source src="static/videos/first_walk.mp4" type="video/mp4">
           </video>
-        </div>
-        <figcaption>
-          Hardware walking on point feet, including early successful gait tracking.
-        </figcaption>
-      </figure>
-
-      <h3>Velocity tracking</h3>
-      <figure class="compact">
-        <img src="static/images/phase.jpg" alt="Phase portraits of underactuated COM states converging to HZD orbits at 0.2 and 0.3 m/s." loading="lazy">
-        <figcaption>
-          Simulated underactuated COM states converge to the nominal HZD orbits at 0.2 and 0.3&nbsp;m/s.
-        </figcaption>
-      </figure>
-      <figure>
-        <img src="static/images/hw_velocity.jpg" alt="Hardware COM velocity tracking a joystick reference over time." loading="lazy">
-        <figcaption>
-          Hardware velocity tracking under joystick commands, with per-step averages and one-standard-deviation bands.
-        </figcaption>
-      </figure>
-
-      <h3>Push recovery</h3>
-      <p class="lead">
-        Lateral pushes kick the robot out of its target region; the HLIP regulator widens steps and returns to the
-        nominal orbit in about four steps.
-      </p>
-      <figure class="split">
-        <div class="video-frame">
+          <figcaption>First successful gait</figcaption>
+        </figure>
+        <figure>
           <video muted loop playsinline preload="none" poster="static/videos/push_recovery.jpg" data-autoplay>
             <source src="static/videos/push_recovery.mp4" type="video/mp4">
           </video>
-        </div>
-        <img src="static/images/push.jpg" alt="Push recovery: top-down path, lateral velocity spike, and gait tiles after a side push." loading="lazy">
-        <figcaption>
-          A side push induces a large lateral velocity; ADAM adjusts step width, recovers, and walks back into the
-          target area.
-        </figcaption>
-      </figure>
-
-      <h3>Uneven terrain</h3>
-      <p class="lead">
-        The same controller walks over a pile of rubber mats up to 0.11&nbsp;m high without retuning.
-      </p>
-      <figure class="split">
-        <div class="video-frame">
+          <figcaption>Push recovery</figcaption>
+        </figure>
+        <figure>
           <video muted loop playsinline preload="none" poster="static/videos/rough_terrain.jpg" data-autoplay>
             <source src="static/videos/rough_terrain.mp4" type="video/mp4">
           </video>
-        </div>
-        <img src="static/images/terrain.jpg" alt="Velocity tracking and snapshots while walking over uneven rubber mats." loading="lazy">
-        <figcaption>
-          Sagittal and frontal velocity tracking while traversing unstructured mats, with snapshots of the crossing.
-        </figcaption>
-      </figure>
+          <figcaption>Uneven terrain</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 

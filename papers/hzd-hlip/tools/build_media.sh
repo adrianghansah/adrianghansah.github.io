@@ -36,6 +36,7 @@ img() {
 
 # Figures
 pdf_img control_architecture.pdf architecture 1600
+pdf_img blending_updated.pdf      blending     1400
 pdf_img gait_tiles.pdf            gait_tiles   1600
 pdf_img phase_portrait_sim.pdf    phase        1100
 pdf_img hardware_velocity.pdf     hw_velocity  1400
@@ -44,6 +45,8 @@ pdf_img terrain.pdf               terrain      1400
 img hlip_nominal.jpg              hlip_nominal 900
 img hlip_model_impact.jpg         hlip_impact  900
 img adam_hero_walk.png            hero         1400
+# Compact HLIP for side-by-side layout with blending
+ffmpeg -v error -y -i "$IMG/hlip_nominal.jpg" -vf "scale=700:-2" -q:v 3 "$IMG/hlip.jpg"
 
 # Social preview (1200x630)
 ffmpeg -v error -y -i "$IMG/hero.jpg" \

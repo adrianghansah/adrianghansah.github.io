@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Humanoid Robot Co-Design via Hybrid Zero Dynamics</title>
+  <meta name="description" content="HZD co-design couples hardware parameters with gait generation. Thigh and shin lengths of ADAM are optimized for energy-efficient planar walking. CDC 2023.">
+  <meta name="author" content="Adrian B. Ghansah, Jeeseop Kim, Maegan Tucker, Aaron D. Ames">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Humanoid Robot Co-Design via HZD">
+  <meta property="og:description" content="Coupling hardware design with gait generation via Hybrid Zero Dynamics. Demonstrated on ADAM. CDC 2023.">
+  <link rel="canonical" href="https://ghansah.org/papers/codesign/">
+  <meta property="og:url" content="https://ghansah.org/papers/codesign/">
+  <meta property="og:image" content="https://ghansah.org/papers/codesign/static/images/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<a class="home-link" href="/">&larr; Adrian B. Ghansah</a>
+
+<header class="hero">
+  <div class="container narrow">
+    <p class="venue">IEEE Conference on Decision and Control (CDC) 2023</p>
+    <h1 class="title">HZD Co-Design</h1>
+    <p class="subtitle">Humanoid Robot Co-Design: Coupling Hardware Design with Gait Generation via <strong>Hybrid Zero Dynamics</strong></p>
+
+    <ul class="authors">
+      <li><a href="/">Adrian B. Ghansah</a></li>
+      <li>Jeeseop Kim</li>
+      <li>Maegan Tucker</li>
+      <li><a href="https://ames.caltech.edu/">Aaron D. Ames</a></li>
+    </ul>
+    <ul class="affiliations">
+      <li>California Institute of Technology</li>
+    </ul>
+
+    <nav class="links">
+      <a class="btn" href="https://arxiv.org/pdf/2308.10962">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+        Paper
+      </a>
+      <a class="btn" href="https://arxiv.org/abs/2308.10962">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>
+        arXiv
+      </a>
+      <a class="btn" href="#video">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/></svg>
+        Video
+      </a>
+      <a class="btn" href="https://vimeo.com/813762806">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Vimeo
+      </a>
+      <a class="btn" href="#bibtex">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4H7zM7 11c0 3-1 5-3 6M15 7h4v4h-4zM15 11c0 3-1 5-3 6"/></svg>
+        BibTeX
+      </a>
+    </nav>
+  </div>
+
+  <div class="container wide">
+    <figure class="teaser">
+      <video autoplay muted loop playsinline preload="auto" poster="static/videos/teaser.jpg">
+        <source src="static/videos/teaser.mp4" type="video/mp4">
+      </video>
+      <figcaption>
+        ADAM's thigh and shin lengths are co-designed with an energy-efficient HZD gait, then realized as stable planar
+        walking on a boom-constrained treadmill.
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+  <section class="stats">
+    <div class="container">
+      <div class="stat"><span class="value">0.24<small> m</small></span><span class="label">Optimal thigh length</span></div>
+      <div class="stat"><span class="value">0.25<small> m</small></span><span class="label">Optimal shin length</span></div>
+      <div class="stat"><span class="value">~0.29<small> m/s</small></span><span class="label">Mean walking speed</span></div>
+      <div class="stat"><span class="value">20<small> DoF</small></span><span class="label">ADAM humanoid</span></div>
+    </div>
+  </section>
+
+  <section id="abstract">
+    <div class="container narrow">
+      <h2>Abstract</h2>
+      <p>
+        Selecting robot design parameters can be challenging since these parameters are often coupled with the
+        performance of the controller and, therefore, the resulting capabilities of the robot. This leads to a
+        time-consuming and often expensive process whereby one iterates between designing the robot and manually
+        evaluating its capabilities. This is particularly challenging for bipedal robots, where it can be difficult to
+        evaluate the behavior of the system due to the underlying nonlinear and hybrid dynamics. Thus, in an effort to
+        streamline the design process of bipedal robots, and maximize their performance, this paper presents a
+        systematic framework for the co-design of humanoid robots and their associated walking gaits. To this end, we
+        leverage the framework of hybrid zero dynamic (HZD) gait generation, which gives a formal approach to the
+        generation of dynamic walking gaits. The key novelty of this paper is to consider both virtual constraints
+        associated with the actuators of the robot, coupled with design virtual constraints that encode the associated
+        parameters of the robot to be designed. These virtual constraints are combined in an HZD optimization problem
+        which simultaneously determines the design parameters while finding a stable walking gait that minimizes a given
+        cost function. The proposed approach is demonstrated through the design of a novel humanoid robot, ADAM, wherein
+        its thigh and shin are co-designed so as to yield energy efficient bipedal locomotion.
+      </p>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="container">
+      <h2>Video</h2>
+      <div class="video-frame">
+        <video controls muted playsinline preload="metadata" poster="static/videos/experiments.jpg" data-autoplay>
+          <source src="static/videos/experiments.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="container narrow">
+      <h2>Method</h2>
+      <p>
+        Standard HZD gait generation optimizes B&eacute;zier coefficients for actuator virtual constraints. We extend
+        that idea to the hardware itself: design virtual constraints drive fictitious prismatic joints that encode link
+        lengths, so the same optimization chooses both the gait and the robot.
+      </p>
+    </div>
+
+    <div class="container">
+      <figure class="compact">
+        <img src="static/images/overview.jpg" alt="HZD co-design framework: design parameterization and HZD gait generation iterate to produce an optimized robot and walking gait, validated experimentally on ADAM." loading="lazy">
+        <figcaption>
+          The HZD co-design loop jointly selects design parameters and a stable walking gait, then deploys the result on
+          hardware.
+        </figcaption>
+      </figure>
+
+      <div class="cards">
+        <article class="card">
+          <span class="tag">Model</span>
+          <h3>Design virtual constraints</h3>
+          <ul>
+            <li>Augment the URDF with prismatic virtual joints on the thighs and shins.</li>
+            <li>Enforce left/right symmetry so both legs share a single thigh and shin length.</li>
+            <li>Treat those lengths as outputs of the HZD optimization, just like actuated joints.</li>
+            <li>Iterate the model so inertial properties stay consistent as lengths change.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">Optimize</span>
+          <h3>Joint gait and design search</h3>
+          <ul>
+            <li>FROST direct collocation minimizes weighted mechanical cost of transport.</li>
+            <li>Essential constraints bound step length, step duration, and link lengths.</li>
+            <li>Planar walking reduces the search while keeping the full-order hybrid dynamics.</li>
+            <li>Warm starts from fixed-length gaits help the nonlinear solver converge.</li>
+          </ul>
+        </article>
+      </div>
+
+      <figure class="split">
+        <img src="static/images/model_original.jpg" alt="Original ADAM kinematic model with actuated joints shown in red." loading="lazy">
+        <img src="static/images/model_extended.jpg" alt="Augmented ADAM model with design virtual joints on the thighs and shins." loading="lazy">
+        <figcaption>
+          Left: the original ADAM model. Right: the augmented model with design virtual joints
+          <em>q&#771;</em><sub>LT,RT,LS,RS</sub> that encode thigh and shin lengths.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="container">
+      <h2>Results</h2>
+
+      <h3>Convergent co-design</h3>
+      <p class="lead">
+        Across many initial thigh and shin lengths, the optimizer converges to essentially the same design: a
+        0.24&nbsp;m thigh and 0.25&nbsp;m shin.
+      </p>
+      <figure class="split">
+        <img src="static/images/convergence.jpg" alt="Convergence of thigh and shin lengths from many initial guesses to a tight cluster." loading="lazy">
+        <img src="static/images/adam_cad.jpg" alt="CAD rendering of the co-designed ADAM humanoid." loading="lazy">
+        <figcaption>
+          Left: link lengths from varied initializations collapse to a tight optimum (colored by cost). Right: the
+          resulting ADAM hardware design.
+        </figcaption>
+      </figure>
+
+      <h3>Sim-to-real planar walking</h3>
+      <p class="lead">
+        The optimized gait transfers to the boom-constrained ADAM platform with joint-level PD and IMU torso pitch,
+        walking stably from about 0.2 to 0.3&nbsp;m/s.
+      </p>
+      <figure>
+        <img src="static/images/gait_tiles.jpg" alt="Gait tiles comparing the simulated HZD orbit (top) with hardware walking on ADAM (bottom)." loading="lazy">
+        <figcaption>
+          Top: simulated HZD gait tiles. Bottom: the same phase of the gait on hardware.
+        </figcaption>
+      </figure>
+      <figure class="split">
+        <div class="video-frame">
+          <video muted loop playsinline preload="none" poster="static/videos/walking.jpg" data-autoplay>
+            <source src="static/videos/walking.mp4" type="video/mp4">
+          </video>
+        </div>
+        <img src="static/images/phase.jpg" alt="Phase portraits of hip and knee joints from hardware walking overlaid on the nominal orbit." loading="lazy">
+        <figcaption>
+          Steady-state walking on the boom, with hardware phase portraits tracking the nominal hip and knee orbits.
+        </figcaption>
+      </figure>
+
+      <h3>Robustness</h3>
+      <p class="lead">
+        The co-designed gait remains stable under torso pushes while walking in place on the boom.
+      </p>
+      <figure class="compact">
+        <div class="video-frame">
+          <video muted loop playsinline preload="none" poster="static/videos/robustness.jpg" data-autoplay>
+            <source src="static/videos/robustness.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          Robustness tests: external pushes disturb the torso; ADAM recovers and continues walking.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="bibtex">
+    <div class="container narrow">
+      <h2>BibTeX</h2>
+      <div class="bibtex">
+        <button class="copy" type="button" aria-label="Copy BibTeX">Copy</button>
+<pre><code>@inproceedings{ghansah2023codesign,
+  title     = {Humanoid Robot Co-Design: Coupling Hardware Design with
+               Gait Generation via Hybrid Zero Dynamics},
+  author    = {Ghansah, Adrian B. and Kim, Jeeseop and Tucker, Maegan
+               and Ames, Aaron D.},
+  booktitle = {2023 62nd IEEE Conference on Decision and Control (CDC)},
+  year      = {2023}
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container narrow">
+    <p><a href="/">Adrian B. Ghansah</a> &middot; California Institute of Technology</p>
+  </div>
+</footer>
+
+<script src="static/js/main.js"></script>
+</body>
+</html>

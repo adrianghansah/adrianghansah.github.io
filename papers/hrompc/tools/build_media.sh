@@ -40,24 +40,34 @@ clip 2 6 videos/pavement.mp4     pavement     2
 clip 2 6 videos/indoor_grass.mp4 indoor_grass 2
 clip 2 6 videos/step_down.mp4    gym_mats     2
 
+# Push windows: strike ~1 s into each 4 s clip so the contact and recovery are visible
+# (previous -ss 3 cut off just as / before the pole hit).
+# Pre-cut each segment so seeks are accurate before xfade (multi -ss/-i is unreliable).
+TEASER_TMP="$(mktemp -d)"
+cleanup_teaser() { rm -rf "$TEASER_TMP"; }
+trap cleanup_teaser EXIT
+ffmpeg -v error -y -i "$SRC/videos/sagittal.mp4" -ss 6.0 -t 4 \
+  -vf "scale=1280:720,fps=30,setsar=1" "${X264[@]}" -an "$TEASER_TMP/a.mp4"
+ffmpeg -v error -y -i "$SRC/videos/frontal.mp4" -ss 5.5 -t 4 \
+  -vf "scale=1280:720,fps=30,setsar=1" "${X264[@]}" -an "$TEASER_TMP/b.mp4"
+ffmpeg -v error -y -i "$SRC/videos/grass.mp4" -ss 4 -t 4 \
+  -vf "scale=1280:720,fps=30,setsar=1" "${X264[@]}" -an "$TEASER_TMP/c.mp4"
+ffmpeg -v error -y -i "$SRC/videos/pavement.mp4" -ss 4 -t 4 \
+  -vf "scale=1280:720,fps=30,setsar=1" "${X264[@]}" -an "$TEASER_TMP/d.mp4"
+ffmpeg -v error -y -i "$SRC/videos/step_down.mp4" -ss 4 -t 4 \
+  -vf "scale=1280:720,fps=30,setsar=1" "${X264[@]}" -an "$TEASER_TMP/e.mp4"
 ffmpeg -v error -y \
-  -ss 3 -t 4 -i "$SRC/videos/sagittal.mp4" \
-  -ss 3 -t 4 -i "$SRC/videos/frontal.mp4" \
-  -ss 4 -t 4 -i "$SRC/videos/grass.mp4" \
-  -ss 4 -t 4 -i "$SRC/videos/pavement.mp4" \
-  -ss 4 -t 4 -i "$SRC/videos/step_down.mp4" \
+  -i "$TEASER_TMP/a.mp4" -i "$TEASER_TMP/b.mp4" -i "$TEASER_TMP/c.mp4" \
+  -i "$TEASER_TMP/d.mp4" -i "$TEASER_TMP/e.mp4" \
   -filter_complex "\
-[0:v]scale=1280:720,fps=30,setsar=1[a];\
-[1:v]scale=1280:720,fps=30,setsar=1[b];\
-[2:v]scale=1280:720,fps=30,setsar=1[c];\
-[3:v]scale=1280:720,fps=30,setsar=1[d];\
-[4:v]scale=1280:720,fps=30,setsar=1[e];\
-[a][b]xfade=transition=fade:duration=0.4:offset=3.6[ab];\
-[ab][c]xfade=transition=fade:duration=0.4:offset=7.2[abc];\
-[abc][d]xfade=transition=fade:duration=0.4:offset=10.8[abcd];\
-[abcd][e]xfade=transition=fade:duration=0.4:offset=14.4[v]" \
+[0:v][1:v]xfade=transition=fade:duration=0.4:offset=3.6[ab];\
+[ab][2:v]xfade=transition=fade:duration=0.4:offset=7.2[abc];\
+[abc][3:v]xfade=transition=fade:duration=0.4:offset=10.8[abcd];\
+[abcd][4:v]xfade=transition=fade:duration=0.4:offset=14.4[v]" \
   -map "[v]" "${X264[@]}" -crf 25 -an "$VID/teaser.mp4"
-ffmpeg -v error -y -i "$VID/teaser.mp4" -vframes 1 -q:v 3 "$VID/teaser.jpg"
+ffmpeg -v error -y -ss 1.0 -i "$VID/teaser.mp4" -vframes 1 -q:v 3 "$VID/teaser.jpg"
+cleanup_teaser
+trap - EXIT
 
 ffmpeg -v error -y -i "$SRC/videos/overview.mp4" \
   -vf "scale=1280:-2" "${X264[@]}" -crf 25 -c:a aac -b:a 96k "$VID/experiments.mp4"
