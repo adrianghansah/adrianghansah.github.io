@@ -182,6 +182,16 @@
     <div class="container">
       <h2>Results</h2>
 
+      <h3>Robustness analysis</h3>
+      <figure class="split">
+        <img src="static/images/yaw.jpg" alt="Yaw recovery comparison between SRB-MPC and DSRB-MPC." loading="lazy">
+        <img src="static/images/robustness.jpg" alt="Push recovery success rates for fixed versus adaptive step timing." loading="lazy">
+        <figcaption>
+          Left: after a yaw disturbance on the torso, DSRB-MPC recovers faster than SRB-MPC. Right: adaptive step timing
+          raises the push-recovery success rate by 36% over a fixed step period.
+        </figcaption>
+      </figure>
+
       <h3>Push recovery</h3>
       <p class="lead">
         Hardware pushes in the sagittal and frontal planes make the robot adapt both step timing and step length before
@@ -240,16 +250,6 @@
           <figcaption>Uneven gym mats</figcaption>
         </figure>
       </div>
-
-      <h3>Robustness analysis</h3>
-      <figure class="split">
-        <img src="static/images/yaw.jpg" alt="Yaw recovery comparison between SRB-MPC and DSRB-MPC." loading="lazy">
-        <img src="static/images/robustness.jpg" alt="Push recovery success rates for fixed versus adaptive step timing." loading="lazy">
-        <figcaption>
-          Left: after a yaw disturbance on the torso, DSRB-MPC recovers faster than SRB-MPC. Right: adaptive step timing
-          raises the push-recovery success rate by 36% over a fixed step period.
-        </figcaption>
-      </figure>
     </div>
   </section>
 
