@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FORGE: Feasible Online Reduced-Order Reference Generation and Whole-Body Execution for Agile Humanoid Locomotion</title>
+  <meta name="description" content="FORGE couples an online reduced-order reference generator with a whole-body tracking policy, enabling agile and versatile locomotion on the Unitree G1 humanoid. Humanoids 2026.">
+  <meta name="author" content="Adrian B. Ghansah, Yujin An, Jeeseop Kim, Soon-Jo Chung">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FORGE: Agile Humanoid Locomotion via Online Reduced-Order Reference Generation">
+  <meta property="og:description" content="One reference generator and one tracking policy: running up to 2.8 m/s, turning at 3 rad/s, lateral stepping, and one-legged hopping on a Unitree G1. Humanoids 2026.">
+  <link rel="canonical" href="https://ghansah.org/papers/forge/">
+  <meta property="og:url" content="https://ghansah.org/papers/forge/">
+  <meta property="og:image" content="https://ghansah.org/papers/forge/static/images/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css?v=3">
+</head>
+<body>
+
+<a class="home-link" href="/">&larr; Adrian B. Ghansah</a>
+
+<header class="hero">
+  <div class="container narrow">
+    <p class="venue">IEEE-RAS Humanoids 2026</p>
+    <h1 class="title">FORGE</h1>
+    <p class="subtitle"><strong>F</strong>easible <strong>O</strong>nline <strong>R</strong>educed-Order Reference <strong>G</strong>eneration and Whole-Body <strong>E</strong>xecution for Agile Humanoid Locomotion</p>
+
+    <ul class="authors">
+      <li><a href="/">Adrian B. Ghansah</a><sup>1</sup></li>
+      <li>Yujin An<sup>1</sup></li>
+      <li>Jeeseop Kim<sup>2</sup></li>
+      <li><a href="https://aerospacerobotics.caltech.edu/">Soon-Jo Chung</a><sup>1</sup></li>
+    </ul>
+    <ul class="affiliations">
+      <li><sup>1</sup>California Institute of Technology</li>
+      <li><sup>2</sup>The University of Texas at El Paso</li>
+    </ul>
+
+    <nav class="links">
+      <a class="btn" href="https://arxiv.org/pdf/2610.37974">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+        Paper
+      </a>
+      <a class="btn" href="https://arxiv.org/abs/2610.37974">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>
+        arXiv
+      </a>
+      <a class="btn" href="#video">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/></svg>
+        Video
+      </a>
+      <a class="btn" href="#bibtex">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4H7zM7 11c0 3-1 5-3 6M15 7h4v4h-4zM15 11c0 3-1 5-3 6"/></svg>
+        BibTeX
+      </a>
+    </nav>
+  </div>
+
+  <div class="container wide">
+    <figure class="teaser">
+      <video autoplay muted loop playsinline preload="auto" poster="static/videos/teaser.jpg?v=2">
+        <source src="static/videos/teaser.mp4?v=2" type="video/mp4">
+      </video>
+      <figcaption>
+        A single reference generator and a single whole-body tracking policy produce walking, running, turning,
+        lateral stepping, and one-legged hopping on a Unitree G1, with continuous transitions between commands.
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+  <section class="stats">
+    <div class="container">
+      <div class="stat"><span class="value">&minus;2.0 to 2.8<small> m/s</small></span><span class="label">Forward and backward speed</span></div>
+      <div class="stat"><span class="value">&plusmn;1.0<small> m/s</small></span><span class="label">Lateral speed</span></div>
+      <div class="stat"><span class="value">&plusmn;3.0<small> rad/s</small></span><span class="label">Turning rate</span></div>
+      <div class="stat"><span class="value">1 + 1</span><span class="label">Reference policy + tracking policy</span></div>
+    </div>
+  </section>
+
+  <section id="abstract">
+    <div class="container narrow">
+      <h2>Abstract</h2>
+      <p>
+        This paper presents a two-stage learning framework for versatile and agile humanoid locomotion that couples
+        online reduced-order model (ROM) reference generation with whole-body tracking control. In the first stage, we
+        train a command-conditioned whole-body reference generator using single rigid body dynamics combined with full
+        humanoid kinematics. In the second stage, the frozen ROM policy is rolled out online to generate references for
+        training a whole-body tracking policy on the full-order dynamics model. Learning a kinodynamically consistent
+        reference generator in the simplified ROM space enables us to generate references over a broad command space and
+        over multiple locomotion strategies using a single unified framework. We demonstrate the approach on a Unitree G1
+        humanoid robot, achieving longitudinal velocities from &minus;2.0&nbsp;m/s to 2.8&nbsp;m/s, lateral velocities up
+        to &plusmn;1.0&nbsp;m/s, angular velocities up to &plusmn;3.0&nbsp;rad/s, one-legged hopping, and continuous
+        transitions across the commands, all using one unified reference policy and one whole-body tracking policy.
+      </p>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="container">
+      <h2>Video</h2>
+      <div class="video-frame">
+        <video controls muted playsinline preload="metadata" poster="static/videos/experiments.jpg?v=2" data-autoplay>
+          <source src="static/videos/experiments.mp4?v=2" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="container narrow">
+      <h2>Method</h2>
+      <p>
+        Whole-body tracking policies can be remarkably agile, but they need high-quality reference motions, which are
+        hard to obtain across a broad range of commands, let alone online. Reduced-order models are cheap enough to plan
+        with in real time but ignore the robot's full kinematics. FORGE combines the two: a policy that acts on a
+        reduced-order model generates whole-body references online, and a second policy tracks them on the real robot.
+      </p>
+    </div>
+
+    <div class="container">
+      <figure class="compact">
+        <img src="static/images/overview.jpg" alt="FORGE overview: a command generator drives the ROM policy and plant; inverse kinematics maps the ROM state to a whole-body reference that the FOM policy tracks on the robot." loading="lazy">
+        <figcaption>
+          A command generator drives the ROM policy and plant. Inverse kinematics maps each ROM state to a whole-body
+          reference, which the full-order model (FOM) policy tracks on the robot.
+        </figcaption>
+      </figure>
+
+      <figure>
+        <img src="static/images/two_stage.jpg" alt="Two-stage training: Stage 1 trains the ROM reference generator, Stage 2 trains the whole-body tracking policy." loading="lazy">
+      </figure>
+
+      <div class="cards">
+        <article class="card">
+          <span class="tag">Stage 1</span>
+          <h3>Whole-body reference generation</h3>
+          <ul>
+            <li>Train a command-conditioned reference policy in a custom reduced-order simulator.</li>
+            <li>The plant uses single rigid body (SRB) dynamics with full humanoid kinematics, so every reference respects the robot's joint limits and geometry.</li>
+            <li>The policy decides when and where to step and which ground-reaction forces and moments to apply.</li>
+            <li>One policy covers the full command space and multiple locomotion modes, including one-legged hopping.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">Stage 2</span>
+          <h3>Whole-body tracking</h3>
+          <ul>
+            <li>Freeze the Stage 1 generator and roll it out online from the user's commands.</li>
+            <li>Train a whole-body tracking policy, built on BeyondMimic, to follow these references on the full-order dynamics.</li>
+            <li>A twist-tracking reward closes the gap between the reduced-order reference and the real dynamics.</li>
+            <li>Deploys zero-shot to hardware.</li>
+          </ul>
+        </article>
+      </div>
+
+      <figure>
+        <div class="video-frame">
+          <video muted loop playsinline preload="none" poster="static/videos/sim_rom_fom.jpg?v=2" data-autoplay>
+            <source src="static/videos/sim_rom_fom.mp4?v=2" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          ROM-based references from Stage 1, how a whole-body reference is obtained from the ROM, and how joint limits
+          and self-collision penalties are incorporated.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="container">
+      <h2>Results</h2>
+
+      <h3>Simulation: reference generation and tracking</h3>
+      <figure>
+        <img src="static/images/sim_tracking.jpg" alt="Velocity command ramping to 4 m/s, reversing to -2 m/s, then walking at 1 m/s with a right-foot hopping command; ROM, whole-body reference, and FOM snapshots." loading="lazy">
+        <figcaption>
+          The command ramps to 4.0&nbsp;m/s, reverses to &minus;2.0&nbsp;m/s, and settles at 1.0&nbsp;m/s while a
+          right-foot hopping command is issued in the shaded interval. Both the ROM reference and the tracked full-order
+          robot follow the command throughout.
+        </figcaption>
+      </figure>
+
+      <h3>Hardware: versatile command tracking</h3>
+      <figure class="split">
+        <img src="static/images/hw_tracking.jpg" alt="Hardware tracking of lateral and yaw-rate commands with snapshots of turning and lateral stepping." loading="lazy">
+        <div class="video-frame">
+          <video muted loop playsinline preload="none" poster="static/videos/turn_lateral.jpg" data-autoplay>
+            <source src="static/videos/turn_lateral.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          Time-varying lateral (up to &plusmn;1.0&nbsp;m/s) and yaw-rate (up to &plusmn;3.0&nbsp;rad/s) commands on
+          hardware, including sign reversals, with no mode switching and no per-task tuning.
+        </figcaption>
+      </figure>
+
+      <h3>Diverse real-world locomotion</h3>
+      <p class="lead">
+        The policy was trained only on flat ground and still handles grass, slopes, and sand. All clips except the
+        night sprint use the same two policies.
+      </p>
+      <div class="gallery">
+        <figure>
+          <video controls muted loop playsinline preload="none" poster="static/videos/running_night.jpg" data-autoplay>
+            <source src="static/videos/running_night.mp4" type="video/mp4">
+          </video>
+          <figcaption>
+            Night sprint at over 3.0&nbsp;m/s
+            <span class="note">Uses a separate ROM and FOM policy pair, also trained with FORGE.</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <video muted loop playsinline preload="none" poster="static/videos/running_outdoor.jpg" data-autoplay>
+            <source src="static/videos/running_outdoor.mp4" type="video/mp4">
+          </video>
+          <figcaption>Running outdoors at 2.5&nbsp;m/s</figcaption>
+        </figure>
+        <figure>
+          <video muted loop playsinline preload="none" poster="static/videos/grass.jpg?v=4" data-autoplay>
+            <source src="static/videos/grass.mp4?v=4" type="video/mp4">
+          </video>
+          <figcaption>Running on uneven grass</figcaption>
+        </figure>
+        <figure>
+          <video muted loop playsinline preload="none" poster="static/videos/hop_sand.jpg" data-autoplay>
+            <source src="static/videos/hop_sand.mp4" type="video/mp4">
+          </video>
+          <figcaption>One-legged hopping on sand</figcaption>
+        </figure>
+        <figure>
+          <video muted loop playsinline preload="none" poster="static/videos/hop_turn.jpg" data-autoplay>
+            <source src="static/videos/hop_turn.mp4" type="video/mp4">
+          </video>
+          <figcaption>Hopping while turning</figcaption>
+        </figure>
+        <figure>
+          <video muted loop playsinline preload="none" poster="static/videos/walking.jpg" data-autoplay>
+            <source src="static/videos/walking.mp4" type="video/mp4">
+          </video>
+          <figcaption>Walking</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="bibtex">
+    <div class="container narrow">
+      <h2>BibTeX</h2>
+      <div class="bibtex">
+        <button class="copy" type="button" aria-label="Copy BibTeX">Copy</button>
+<pre><code>@inproceedings{ghansah2026forge,
+  title     = {{FORGE}: Feasible Online Reduced-Order Reference Generation and
+               Whole-Body Execution for Agile Humanoid Locomotion},
+  author    = {Ghansah, Adrian B. and An, Yujin and Kim, Jeeseop and Chung, Soon-Jo},
+  booktitle = {2026 IEEE-RAS 25th International Conference on Humanoid Robots (Humanoids)},
+  year      = {2026}
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container narrow">
+    <p><a href="/">Adrian B. Ghansah</a> &middot; California Institute of Technology</p>
+  </div>
+</footer>
+
+<script src="static/js/main.js?v=2"></script>
+</body>
+</html>

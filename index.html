@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adrian Boedtker Ghansah</title>
+  <meta name="description" content="Adrian B. Ghansah is a PhD candidate at Caltech working on design, planning, and control of humanoid robots.">
+  <link rel="canonical" href="https://ghansah.org/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Adrian Boedtker Ghansah">
+  <meta property="og:description" content="PhD candidate at Caltech working on design, planning, and control of humanoid robots.">
+  <meta property="og:url" content="https://ghansah.org/">
+  <meta property="og:image" content="https://ghansah.org/static/media/portrait.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/site.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="container">
+    <a class="brand" href="/">Adrian B. Ghansah</a>
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="intro">
+  <div class="container">
+    <img class="portrait" src="/static/media/portrait.jpg" alt="Portrait of Adrian Ghansah">
+    <div>
+      <h1>Adrian Boedtker Ghansah</h1>
+      <p class="role">PhD Candidate &middot; California Institute of Technology</p>
+      <p>
+        I am a PhD candidate in the <a href="https://aerospacerobotics.caltech.edu/aerospacerobotics">ARC Lab</a> at
+        Caltech, advised by <a href="https://aerospacerobotics.caltech.edu/prof-soonjo-chung">Professor Soon-Jo Chung</a>.
+        My research is centered on the design, planning, and control of humanoid robots, with an emphasis on hardware
+        realization. I received my Master's in Cybernetics and Robotics from NTNU in 2021.
+      </p>
+      <div class="contact">
+        <a class="pill" href="mailto:aghansah@caltech.edu">aghansah@caltech.edu</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="research">
+    <div class="container">
+      <h2>Research</h2>
+
+      <article class="entry featured">
+        <a class="thumb" href="/papers/forge/">
+          <video autoplay muted loop playsinline poster="/static/media/forge.jpg?v=2">
+            <source src="/static/media/forge.mp4?v=2" type="video/mp4">
+          </video>
+        </a>
+        <div>
+          <h3><a href="/papers/forge/">FORGE: Feasible Online Reduced-Order Reference Generation and Whole-Body Execution for Agile Humanoid Locomotion</a></h3>
+          <p class="authors"><strong>Adrian B. Ghansah</strong>, Yujin An, Jeeseop Kim, Soon-Jo Chung</p>
+          <p class="venue">IEEE-RAS International Conference on Humanoid Robots (Humanoids), 2026</p>
+          <p>
+            A two-stage learning framework for agile and versatile humanoid locomotion. A command-conditioned reference
+            generator, trained on single rigid body dynamics combined with full humanoid kinematics, produces whole-body
+            references online, and a whole-body tracking policy executes them. On the Unitree G1, one pair of policies
+            achieves running at up to 2.8&nbsp;m/s, turning at 3&nbsp;rad/s, lateral stepping, and one-legged hopping.
+          </p>
+          <p class="links">
+            <a href="/papers/forge/">Website</a>
+            <a href="https://arxiv.org/pdf/2610.37974">Paper</a>
+            <a href="https://arxiv.org/abs/2610.37974">arXiv</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="thumb">
+          <video autoplay muted loop playsinline poster="/static/media/hromp.jpg">
+            <source src="/static/media/hromp.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div>
+          <h3>Hierarchical Reduced-Order Model Predictive Control for Robust Locomotion on Humanoid Robots</h3>
+          <p class="authors"><strong>Adrian B. Ghansah</strong>, Sergio A. Esteban, Aaron D. Ames</p>
+          <p class="venue">IEEE-RAS International Conference on Humanoid Robots (Humanoids), 2025</p>
+          <p>
+            A hierarchical reduced-order MPC framework for humanoid locomotion that bridges the gap between full-order
+            and reduced-order model controllers. The high-level planner runs NMPC on the step-to-step dynamics of the
+            ALIP model, and the resulting plans generate references for a Decomposed SRB (DSRB) model that optimizes over
+            ground reaction forces and upper-body control.
+          </p>
+          <p class="links">
+            <a href="https://arxiv.org/pdf/2509.04722">Paper</a>
+            <a href="https://vimeo.com/1110476518">Video</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="thumb">
+          <video autoplay muted loop playsinline poster="/static/media/achilles.jpg">
+            <source src="/static/media/achilles.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div>
+          <h3>Design and Control of the Humanoid Robot ACHILLES: Real-Time Gait Generation for Dynamic Locomotion</h3>
+          <p class="authors"><strong>Adrian B. Ghansah</strong>, Jeeseop Kim, Aaron D. Ames</p>
+          <p class="venue">2024</p>
+          <p>
+            A control framework for real-time gait generation on humanoid robots. The Hybrid Linear Inverted Pendulum
+            (HLIP) model and a turning controller rapidly generate long-horizon trajectories; an SRB model linearized
+            around the trajectory feeds an MPC that computes feedforward torques through ground reaction forces.
+            Demonstrated on the novel low-cost humanoid Achilles.
+          </p>
+          <p class="links">
+            <a href="https://vimeo.com/1010068902">Video</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="thumb">
+          <video autoplay muted loop playsinline poster="/static/media/hzd_hlip.jpg">
+            <source src="/static/media/hzd_hlip.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div>
+          <h3>Dynamic Walking on Highly Underactuated Point Foot Humanoids: Closing the Loop between HZD and HLIP</h3>
+          <p class="authors"><strong>Adrian B. Ghansah</strong>, Jeeseop Kim, Kejun Li, Aaron D. Ames</p>
+          <p class="venue">IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2024</p>
+          <p>
+            The world's first 3D walking on a point-foot humanoid robot, achieved by combining Hybrid Zero Dynamics (HZD)
+            with Hybrid Linear Inverted Pendulum (HLIP) control. The HLIP model is incorporated into HZD gait generation,
+            and the HZD gaits are stabilized online using the HLIP controller as a footstep regulator.
+          </p>
+          <p class="links">
+            <a href="https://arxiv.org/pdf/2406.13115">Paper</a>
+            <a href="https://vimeo.com/924420841">Video</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="thumb">
+          <video autoplay muted loop playsinline poster="/static/media/codesign.jpg">
+            <source src="/static/media/codesign.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div>
+          <h3>Humanoid Robot Co-Design: Coupling Hardware Design with Gait Generation via Hybrid Zero Dynamics</h3>
+          <p class="authors"><strong>Adrian B. Ghansah</strong>, Jeeseop Kim, Maegan Tucker, Aaron D. Ames</p>
+          <p class="venue">IEEE Conference on Decision and Control (CDC), 2023</p>
+          <p>
+            A method for designing hardware and control simultaneously by augmenting the robot model during HZD gait
+            generation, so that hardware parameters such as link lengths are optimized alongside the trajectory. The
+            method was used to design and control the humanoid robot ADAM.
+          </p>
+          <p class="links">
+            <a href="https://arxiv.org/abs/2308.10962">Paper</a>
+            <a href="https://vimeo.com/813762806">Video</a>
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <h2>Earlier projects</h2>
+
+      <article class="entry">
+        <div class="thumb">
+          <video autoplay muted loop playsinline poster="/static/media/astro.jpg">
+            <source src="/static/media/astro.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div>
+          <h3>Design and Control of a Torque Controllable Quadrupedal Robot: The Development of ASTRo</h3>
+          <p class="authors"><strong>Adrian B. Ghansah</strong>, Paal Thorseth</p>
+          <p class="venue">Master's Thesis &middot; Cybernetics and Robotics, NTNU &middot; 2021</p>
+          <p>
+            A torque-controllable sprawling quadruped, covering every phase of robot development: mechanical design,
+            electronics, drivers, software, a ROS simulation environment, and gait controllers including a hierarchical
+            whole-body controller.
+          </p>
+          <p class="links">
+            <a href="https://drive.google.com/file/d/1oCNE5CRklMrnFSrld16XVt3v8tnBrToV/view?usp=sharing">Report</a>
+            <a href="https://www.youtube.com/@norwegianleggedlab6798/videos">Videos</a>
+            <a href="https://github.com/Norwegian-Legged-Lab/Tetrapod-Robot">Code</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="thumb">
+          <video autoplay muted loop playsinline poster="/static/media/sintef_rover.jpg">
+            <source src="/static/media/sintef_rover.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div>
+          <h3>Autonomous Navigation for Smart Farming</h3>
+          <p class="venue">Research Internship &middot; SINTEF Digital &middot; 2019&ndash;2020</p>
+          <p>
+            Made a rover autonomously navigate between waypoints from an external server while reporting its state back.
+            The work covered localization, navigation, and computer vision in ROS for detecting, identifying, and
+            localizing objects in the field, as part of the EU smart-farming project AFarCloud.
+          </p>
+          <p class="links">
+            <a href="https://drive.google.com/file/d/1TrqDdI-6yLUyPNAG2OSc-Ci_TKs_2Ml5/view?usp=sharing">Report</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="thumb"><img src="/static/media/ins.jpg" alt="Aircraft with navigation frames" loading="lazy"></div>
+        <div>
+          <h3>Development and Comparison of Inertial Navigation Systems for Aircraft</h3>
+          <p class="venue">Specialization Project &middot; Cybernetics and Robotics, NTNU &middot; 2020</p>
+          <p>
+            Implemented and compared navigation systems: the Multiplicative Extended Kalman Filter against an attitude
+            heading reference system in cascade with an Extended Kalman Filter, under different sensors and disturbances.
+          </p>
+          <p class="links">
+            <a href="https://drive.google.com/file/d/1TrqDdI-6yLUyPNAG2OSc-Ci_TKs_2Ml5/view?usp=sharing">Report</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="entry">
+        <div class="thumb">
+          <video autoplay muted loop playsinline poster="/static/media/concrete.jpg">
+            <source src="/static/media/concrete.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div>
+          <h3>Heat Development in Concrete</h3>
+          <p class="authors"><strong>Adrian B. Ghansah</strong>, Daniel Markali, Ragnhild Myrnes</p>
+          <p class="venue">UROP &middot; Civil and Environmental Engineering, NTNU &middot; 2017</p>
+          <p>
+            An educational video on heat development in concrete and how it can cause damage during construction, made
+            for undergraduates taking Construction Materials.
+          </p>
+          <p class="links">
+            <a href="https://youtu.be/p-hnJAJ6r4s">Video</a>
+          </p>
+        </div>
+      </article>
+
+      <h2 id="class-projects" class="sub">Class projects</h2>
+      <div class="cards">
+        <article class="card">
+          <img src="/static/media/quadcopter_nl.jpg" alt="Quadcopter equations of motion" loading="lazy">
+          <h3>Nonlinear Control of a Quadcopter</h3>
+          <p class="venue">CDS 233 &middot; Caltech &middot; 2022</p>
+          <p>Feedback linearization, min-norm, and adaptive sliding mode control of a quadcopter under model uncertainty.</p>
+          <p class="links">
+            <a href="https://drive.google.com/file/d/1OWqnpBV3gZGL7TB2TOFo4-rpqHrSHMl7/view?usp=sharing">Report</a>
+            <a href="https://docs.google.com/presentation/d/13lzayv9_TYYTlQAIklO3dH9KqSmuTJcGnM6Lf6JuXkI/edit?usp=sharing">Slides</a>
+          </p>
+        </article>
+        <article class="card">
+          <video autoplay muted loop playsinline poster="/static/media/double_pendulum.jpg">
+            <source src="/static/media/double_pendulum.mp4" type="video/mp4">
+          </video>
+          <h3>Analysis of a Double Pendulum System</h3>
+          <p class="venue">CDS 232 &middot; Caltech &middot; 2022</p>
+          <p>Sensitivity to perturbations and initial conditions, and stability analysis of a chaotic system.</p>
+          <p class="links">
+            <a href="https://drive.google.com/file/d/10Ehy6MXAqt_HFEwTPFuRxiG_Fincb000/view?usp=sharing">Report</a>
+            <a href="https://docs.google.com/presentation/d/1nk3WqXGXFtaB1vUsH4c-Ommy2YLl1xi4cNv3Y0IJNek/edit?usp=sharing">Slides</a>
+          </p>
+        </article>
+        <article class="card">
+          <video autoplay muted loop playsinline poster="/static/media/rrt.jpg">
+            <source src="/static/media/rrt.mp4" type="video/mp4">
+          </video>
+          <h3>Towards Dynamic RRT: Local Planning</h3>
+          <p class="venue">ME 133B &middot; Caltech &middot; 2022 &middot; with Gilbert Bahati, Sergio Esteban</p>
+          <p>RRT path planning with replanning as unknown obstacles appear.</p>
+          <p class="links">
+            <a href="https://drive.google.com/file/d/1MwlNERHaed5cgo3g6xhsouDulYE7s8Pr/view?usp=sharing">Report</a>
+            <a href="https://www.youtube.com/watch?v=vUgZYcMsL9A">Video</a>
+          </p>
+        </article>
+        <article class="card">
+          <img src="/static/media/bicopter.jpg" alt="Bi-copter model" loading="lazy">
+          <h3>Sliding Attitude and Altitude Control of Tiltrotor Bi-Copters</h3>
+          <p class="venue">2.152 &middot; MIT &middot; 2020</p>
+          <p>Adaptive sliding mode control of a bi-copter with modeling errors and changing inertia.</p>
+          <p class="links">
+            <a href="https://drive.google.com/file/d/10h_rN-ghn05wBoYlHkXXPsjxwaRkgM3A/view?usp=sharing">Report</a>
+            <a href="https://docs.google.com/presentation/d/18Gj45srGd2UwLmmVG5Ggngz9yy17kAZ8y3GGRxD64LU/edit?usp=sharing">Slides</a>
+          </p>
+        </article>
+        <article class="card">
+          <video autoplay muted loop playsinline poster="/static/media/quadcopter_adaptive.jpg">
+            <source src="/static/media/quadcopter_adaptive.mp4" type="video/mp4">
+          </video>
+          <h3>Adaptive Control of a Quadcopter</h3>
+          <p class="venue">2.153 &middot; MIT &middot; 2019 &middot; with Bernhard Græsdal</p>
+          <p>Linear vs. nonlinear adaptive control under motor failure and changing mass, with hardware tests on a Parrot drone.</p>
+          <p class="links">
+            <a href="https://drive.google.com/file/d/1Y0zNGZsQuThRVn2edU_y72iCBFuFAmqZ/view?usp=sharing">Report</a>
+            <a href="https://drive.google.com/file/d/1NTFj7VvQEDM4TD2UfBLcOD2tsUSM5UE8/view?usp=sharing">Slides</a>
+          </p>
+        </article>
+        <article class="card">
+          <video autoplay muted loop playsinline poster="/static/media/cv_localization.jpg">
+            <source src="/static/media/cv_localization.mp4" type="video/mp4">
+          </video>
+          <h3>2D Robot Localization Using a Simple RGB Camera</h3>
+          <p class="venue">6.869 &middot; MIT &middot; 2019 &middot; with Aksel Danielsen</p>
+          <p>Position and orientation estimation from a CNN trained with transfer learning, plus recursive least squares.</p>
+          <p class="links">
+            <a href="https://drive.google.com/file/d/10h_rN-ghn05wBoYlHkXXPsjxwaRkgM3A/view?usp=sharing">Report</a>
+            <a href="https://docs.google.com/presentation/d/18Gj45srGd2UwLmmVG5Ggngz9yy17kAZ8y3GGRxD64LU/edit?usp=sharing">Slides</a>
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2>About</h2>
+      <div class="about">
+        <img src="/static/media/about.jpg" alt="Adrian with his dog" loading="lazy">
+        <div>
+          <p>
+            I am half Norwegian and half Ghanaian, and grew up outside Oslo, Norway. After high school I started studying
+            Civil Engineering at NTNU, but later changed my major to Cybernetics and Robotics. In 2019/2020 I was a
+            Fulbright Scholar and spent a year at MIT taking graduate classes in robotics and control, a transformational
+            experience. The following year I completed my Master's thesis, in which a friend and I developed a quadrupedal
+            robot. After graduating, I started my PhD at Caltech in Control and Dynamical Systems. Outside robotics, I am
+            passionate about animal welfare and education for underprivileged kids.
+          </p>
+
+          <h3>Awards and scholarships</h3>
+          <ul class="awards">
+            <li><a href="https://easchairscholars.caltech.edu/">EAS Scholarship</a><span>PhD, Caltech</span><span class="year">2021</span></li>
+            <li><a href="https://www.akerscholarship.org/scholars-2021-eng">Aker Scholarship</a><span>PhD, Caltech</span><span class="year">2021</span></li>
+            <li><a href="https://www.sintef.no/vi-soker-neste-generasjon-problemlosere/sintef-stipendet/">SINTEF Scholarship</a><span>MSc Thesis, NTNU</span><span class="year">2020</span></li>
+            <li><a href="https://fulbright.no/wp-content/uploads/2019/06/19-20-Norwegian-Brochure-web.pdf">Fulbright Scholarship</a><span>Exchange Program, MIT</span><span class="year">2019</span></li>
+            <li><a href="https://www.jansonslegat.no/">Janson's Legat</a><span>Exchange Program, MIT</span><span class="year">2019</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>Adrian Boedtker Ghansah &middot; <a href="mailto:aghansah@caltech.edu">aghansah@caltech.edu</a></p>
+  </div>
+</footer>
+
+<script>
+  // Some browsers leave offscreen autoplay videos suspended after they scroll into view.
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) target.play().catch(() => {});
+    }
+  });
+  document.querySelectorAll("video[autoplay]").forEach((v) => observer.observe(v));
+</script>
+
+</body>
+</html>
