@@ -35,7 +35,8 @@ eps_img() {
   local tmp
   tmp="$(mktemp -d)"
   # Ghostscript rasterizes EPS reliably; ImageMagick alone can choke on some files.
-  gs -q -dSAFER -dBATCH -dNOPAUSE -sDEVICE=png16m -r200 \
+  # -dEPSCrop uses the EPS BoundingBox so we don't get a blank letter-page canvas.
+  gs -q -dSAFER -dBATCH -dNOPAUSE -dEPSCrop -sDEVICE=png16m -r200 \
     -sOutputFile="$tmp/page.png" "$SRC/$eps"
   ffmpeg -v error -y -i "$tmp/page.png" \
     -vf "scale='min($width,iw)':-2,format=yuvj420p" -q:v 3 "$IMG/$name.jpg"
@@ -52,7 +53,7 @@ pdf_img hero.pdf                  overview     1600
 pdf_img ADAM.pdf                  adam_cad     900
 pdf_img VirtualLinks1.pdf         virtual_links 1100
 img gaittiles2.png                gait_tiles   1800
-# model_compare.jpg is cropped from Fig. 3 of the paper PDF (original vs augmented ADAM).
+# model_compare.jpg is cropped from Fig. 3 of arXiv:2308.10962 (keep full point feet).
 img phase_plot.png                phase        1100
 eps_img convergence_new.eps       convergence  1200
 eps_img converged_lengths.eps     lengths      1100
