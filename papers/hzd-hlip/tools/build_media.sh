@@ -73,19 +73,10 @@ ffmpeg -v error -y \
   -map "[v]" "${X264[@]}" -crf 25 -an "$VID/teaser.mp4"
 ffmpeg -v error -y -i "$VID/teaser.mp4" -vframes 1 -q:v 3 "$VID/teaser.jpg"
 
-# Curated experiments montage: walking + push recovery + terrain
-ffmpeg -v error -y \
-  -ss 2  -t 12 -i "$SRC/walking.mp4" \
-  -ss 2  -t 14 -i "$SRC/walking_push_recovery.mp4" \
-  -ss 15 -t 16 -i "$SRC/walking_rough_terrain.mp4" \
-  -ss 20 -t 10 -i "$SRC/walking_cast.mp4" \
-  -filter_complex "\
-[0:v]scale=1280:720,fps=30,setsar=1,fade=t=out:st=11.6:d=0.4[a];\
-[1:v]scale=1280:720,fps=30,setsar=1,fade=t=in:st=0:d=0.4,fade=t=out:st=13.6:d=0.4[b];\
-[2:v]scale=1280:720,fps=30,setsar=1,fade=t=in:st=0:d=0.4,fade=t=out:st=15.6:d=0.4[c];\
-[3:v]scale=1280:720,fps=30,setsar=1,fade=t=in:st=0:d=0.4[d];\
-[a][b][c][d]concat=n=4:v=1:a=0[v]" \
-  -map "[v]" "${X264[@]}" -crf 24 -an "$VID/experiments.mp4"
-ffmpeg -v error -y -ss 6 -i "$VID/experiments.mp4" -vframes 1 -q:v 3 "$VID/experiments.jpg"
+# Official paper video (with voiceover)
+PAPER_VIDEO="$SRC/dynamic_walking_on_highly_underactuated_point_foot_humanoids__closing_the_loop_between_hzd_and_hlip_v3 (1080p).mp4"
+ffmpeg -v error -y -i "$PAPER_VIDEO" \
+  -vf "scale=1280:-2" "${X264[@]}" -crf 23 -c:a aac -b:a 128k "$VID/experiments.mp4"
+ffmpeg -v error -y -ss 8 -i "$VID/experiments.mp4" -vframes 1 -q:v 3 "$VID/experiments.jpg"
 
 du -sh "$OUT" "$VID"/*.mp4 "$IMG"/*.jpg

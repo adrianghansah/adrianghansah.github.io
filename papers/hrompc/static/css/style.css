@@ -220,6 +220,7 @@ figure.split figcaption { grid-column: 1 / -1; margin-top: 0; }
   justify-content: center;
   gap: 18px;
 }
+.gallery.two { --cols: 2; }
 .gallery figure { margin: 0; flex: 0 0 calc((100% - (var(--cols) - 1) * 18px) / var(--cols)); }
 .gallery video {
   aspect-ratio: 16 / 9;
