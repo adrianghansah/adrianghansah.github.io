@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HZD–HLIP: Dynamic Walking on Highly Underactuated Point Foot Humanoids</title>
+  <meta name="description" content="Closing the loop between Hybrid Zero Dynamics and Hybrid LIP for the first 3D walking on a point-foot humanoid. Demonstrated on ADAM. IROS 2024.">
+  <meta name="author" content="Adrian B. Ghansah, Jeeseop Kim, Kejun Li, Aaron D. Ames">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HZD–HLIP: Dynamic Walking on Point Foot Humanoids">
+  <meta property="og:description" content="The first 3D walking on a point-foot humanoid: HZD gaits stabilized online by an HLIP footstep regulator on ADAM. IROS 2024.">
+  <link rel="canonical" href="https://ghansah.org/papers/hzd-hlip/">
+  <meta property="og:url" content="https://ghansah.org/papers/hzd-hlip/">
+  <meta property="og:image" content="https://ghansah.org/papers/hzd-hlip/static/images/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<a class="home-link" href="/">&larr; Adrian B. Ghansah</a>
+
+<header class="hero">
+  <div class="container narrow">
+    <p class="venue">IEEE/RSJ IROS 2024</p>
+    <h1 class="title">HZD–HLIP</h1>
+    <p class="subtitle">Dynamic Walking on Highly Underactuated Point Foot Humanoids: Closing the Loop between <strong>HZD</strong> and <strong>HLIP</strong></p>
+
+    <ul class="authors">
+      <li><a href="/">Adrian B. Ghansah</a></li>
+      <li>Jeeseop Kim</li>
+      <li>Kejun Li</li>
+      <li><a href="https://ames.caltech.edu/">Aaron D. Ames</a></li>
+    </ul>
+    <ul class="affiliations">
+      <li>California Institute of Technology</li>
+    </ul>
+
+    <nav class="links">
+      <a class="btn" href="https://arxiv.org/pdf/2406.13115">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+        Paper
+      </a>
+      <a class="btn" href="https://arxiv.org/abs/2406.13115">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>
+        arXiv
+      </a>
+      <a class="btn" href="#video">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/></svg>
+        Video
+      </a>
+      <a class="btn" href="https://vimeo.com/924420841">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Vimeo
+      </a>
+      <a class="btn" href="#bibtex">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4H7zM7 11c0 3-1 5-3 6M15 7h4v4h-4zM15 11c0 3-1 5-3 6"/></svg>
+        BibTeX
+      </a>
+    </nav>
+  </div>
+
+  <div class="container wide">
+    <figure class="teaser">
+      <video autoplay muted loop playsinline preload="auto" poster="static/videos/teaser.jpg">
+        <source src="static/videos/teaser.mp4" type="video/mp4">
+      </video>
+      <figcaption>
+        ADAM, a 20-DoF point-foot humanoid, tracks HZD gaits stabilized online by an HLIP footstep regulator&mdash;velocity
+        tracking, push recovery, and uneven terrain, without feet.
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+  <section class="stats">
+    <div class="container">
+      <div class="stat"><span class="value">First</span><span class="label">Point-foot humanoid walking</span></div>
+      <div class="stat"><span class="value">0.5<small> m/s</small></span><span class="label">Max forward speed</span></div>
+      <div class="stat"><span class="value">0.25<small> s</small></span><span class="label">Fixed step period</span></div>
+      <div class="stat"><span class="value">0.11<small> m</small></span><span class="label">Uneven terrain height</span></div>
+    </div>
+  </section>
+
+  <section id="abstract">
+    <div class="container narrow">
+      <h2>Abstract</h2>
+      <p>
+        Realizing bipedal locomotion on humanoid robots with point feet is especially challenging due to their highly
+        underactuated nature, high degrees of freedom, and hybrid dynamics resulting from impacts. With the goal of
+        addressing this challenging problem, this paper develops a control framework for realizing dynamic locomotion
+        and implements it on a novel point foot humanoid: ADAM. To this end, we close the loop between Hybrid Zero
+        Dynamics (HZD) and Hybrid linear inverted pendulum (HLIP) based step length regulation. To leverage the
+        full-order hybrid dynamics of the robot, walking gaits are first generated offline by utilizing HZD. These
+        trajectories are stabilized online through the use of a HLIP based regulator. Finally, the planned trajectories
+        are mapped into the full-order system using a task space controller incorporating inverse kinematics. The
+        proposed method is verified through numerical simulations and hardware experiments on the humanoid robot ADAM
+        marking the first humanoid point foot walking. Moreover, we experimentally demonstrate the robustness of the
+        realized walking via the ability to track a desired reference speed, robustness to pushes, and locomotion on
+        uneven terrain.
+      </p>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="container">
+      <h2>Video</h2>
+      <div class="video-frame">
+        <video controls muted playsinline preload="metadata" poster="static/videos/experiments.jpg" data-autoplay>
+          <source src="static/videos/experiments.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="container narrow">
+      <h2>Method</h2>
+      <p>
+        Full-order HZD gaits capture the hybrid dynamics of walking, but they are too expensive to replan every step.
+        Reduced-order HLIP planners are fast enough for online footstep regulation, but they ignore the robot's
+        full kinematics. We close the loop: embed HLIP dynamics into offline HZD gait generation, then stabilize those
+        gaits online with an HLIP footstep regulator.
+      </p>
+    </div>
+
+    <div class="container">
+      <figure class="compact">
+        <img src="static/images/architecture.jpg" alt="Control architecture: HZD gait generation with HLIP constraints feeds an HLIP regulator that modifies swing-foot trajectories for a task-space controller on ADAM." loading="lazy">
+        <figcaption>
+          Offline HZD trajectory optimization incorporates HLIP consistency constraints. Online, an HLIP regulator
+          updates the swing-foot reference from the robot's underactuated COM state, and a task-space controller maps
+          the outputs to joint commands.
+        </figcaption>
+      </figure>
+
+      <div class="cards">
+        <article class="card">
+          <span class="tag">Offline</span>
+          <h3>HZD gait generation</h3>
+          <ul>
+            <li>Full-order hybrid trajectory optimization with FROST, using virtual constraints and B&eacute;zier outputs.</li>
+            <li>HLIP pre-impact states are enforced as constraints so every gait is consistent with the reduced-order model.</li>
+            <li>A gait library covers multiple walking speeds with a fixed 0.25&nbsp;s step period.</li>
+            <li>Convex blending between neighboring gaits produces continuous velocity commands.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="tag">Online</span>
+          <h3>HLIP footstep regulation</h3>
+          <ul>
+            <li>Sagittal and frontal HLIP regulators stabilize the underactuated horizontal COM via step length.</li>
+            <li>Nominal HZD swing-foot trajectories are normalized and reshaped to the regulated step lengths.</li>
+            <li>A task-space controller with inverse kinematics tracks COM height, torso orientation, and swing foot.</li>
+            <li>Runs in real time with OptiTrack and IMU state estimation.</li>
+          </ul>
+        </article>
+      </div>
+
+      <figure class="split">
+        <img src="static/images/hlip_nominal.jpg" alt="HLIP model: horizontal COM position and velocity relative to the stance foot." loading="lazy">
+        <img src="static/images/hlip_impact.jpg" alt="HLIP impact map connecting consecutive single-support phases." loading="lazy">
+        <figcaption>
+          The HLIP model treats the robot as a point mass at fixed height and regulates the pre-impact COM state through
+          step length, using period-1 orbits sagittally and period-2 orbits laterally.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="container">
+      <h2>Results</h2>
+
+      <h3>Sim-to-real gait tracking</h3>
+      <p class="lead">
+        Nominal HZD gaits transfer from MuJoCo to hardware on ADAM, a 0.95&nbsp;m, 15&nbsp;kg, 20-DoF point-foot humanoid.
+      </p>
+      <figure>
+        <img src="static/images/gait_tiles.jpg" alt="Gait tiles comparing simulated HZD walking (top) with hardware realization on ADAM (bottom)." loading="lazy">
+        <figcaption>
+          Top: a nominal HZD gait in simulation. Bottom: the same gait tracked on hardware.
+        </figcaption>
+      </figure>
+      <figure class="split">
+        <div class="video-frame">
+          <video muted loop playsinline preload="none" poster="static/videos/walking.jpg" data-autoplay>
+            <source src="static/videos/walking.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="video-frame">
+          <video muted loop playsinline preload="none" poster="static/videos/first_walk.jpg" data-autoplay>
+            <source src="static/videos/first_walk.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          Hardware walking on point feet, including early successful gait tracking.
+        </figcaption>
+      </figure>
+
+      <h3>Velocity tracking</h3>
+      <figure class="compact">
+        <img src="static/images/phase.jpg" alt="Phase portraits of underactuated COM states converging to HZD orbits at 0.2 and 0.3 m/s." loading="lazy">
+        <figcaption>
+          Simulated underactuated COM states converge to the nominal HZD orbits at 0.2 and 0.3&nbsp;m/s.
+        </figcaption>
+      </figure>
+      <figure>
+        <img src="static/images/hw_velocity.jpg" alt="Hardware COM velocity tracking a joystick reference over time." loading="lazy">
+        <figcaption>
+          Hardware velocity tracking under joystick commands, with per-step averages and one-standard-deviation bands.
+        </figcaption>
+      </figure>
+
+      <h3>Push recovery</h3>
+      <p class="lead">
+        Lateral pushes kick the robot out of its target region; the HLIP regulator widens steps and returns to the
+        nominal orbit in about four steps.
+      </p>
+      <figure class="split">
+        <div class="video-frame">
+          <video muted loop playsinline preload="none" poster="static/videos/push_recovery.jpg" data-autoplay>
+            <source src="static/videos/push_recovery.mp4" type="video/mp4">
+          </video>
+        </div>
+        <img src="static/images/push.jpg" alt="Push recovery: top-down path, lateral velocity spike, and gait tiles after a side push." loading="lazy">
+        <figcaption>
+          A side push induces a large lateral velocity; ADAM adjusts step width, recovers, and walks back into the
+          target area.
+        </figcaption>
+      </figure>
+
+      <h3>Uneven terrain</h3>
+      <p class="lead">
+        The same controller walks over a pile of rubber mats up to 0.11&nbsp;m high without retuning.
+      </p>
+      <figure class="split">
+        <div class="video-frame">
+          <video muted loop playsinline preload="none" poster="static/videos/rough_terrain.jpg" data-autoplay>
+            <source src="static/videos/rough_terrain.mp4" type="video/mp4">
+          </video>
+        </div>
+        <img src="static/images/terrain.jpg" alt="Velocity tracking and snapshots while walking over uneven rubber mats." loading="lazy">
+        <figcaption>
+          Sagittal and frontal velocity tracking while traversing unstructured mats, with snapshots of the crossing.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="bibtex">
+    <div class="container narrow">
+      <h2>BibTeX</h2>
+      <div class="bibtex">
+        <button class="copy" type="button" aria-label="Copy BibTeX">Copy</button>
+<pre><code>@inproceedings{ghansah2024dynamic,
+  title     = {Dynamic Walking on Highly Underactuated Point Foot Humanoids:
+               Closing the Loop between {HZD} and {HLIP}},
+  author    = {Ghansah, Adrian B. and Kim, Jeeseop and Li, Kejun and Ames, Aaron D.},
+  booktitle = {2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  year      = {2024}
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container narrow">
+    <p><a href="/">Adrian B. Ghansah</a> &middot; California Institute of Technology</p>
+  </div>
+</footer>
+
+<script src="static/js/main.js"></script>
+</body>
+</html>
