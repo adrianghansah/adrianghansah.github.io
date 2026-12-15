@@ -82,9 +82,9 @@ ffmpeg -v error -y \
   -map "[v]" "${X264[@]}" -crf 25 -an "$VID/teaser.mp4"
 ffmpeg -v error -y -ss 2 -i "$VID/teaser.mp4" -vframes 1 -q:v 3 "$VID/teaser.jpg"
 
-# Full highlights reel (trimmed, re-encoded)
-ffmpeg -v error -y -ss 0 -t 55 -i "$SRC/$COLLAGE" \
-  -vf "scale=1280:-2,fps=30" "${X264[@]}" -crf 25 -an "$VID/experiments.mp4"
+# Full highlights reel with sound
+ffmpeg -v error -y -i "$SRC/$COLLAGE" \
+  -vf "scale=1280:-2,fps=30" "${X264[@]}" -crf 25 -c:a aac -b:a 96k "$VID/experiments.mp4"
 ffmpeg -v error -y -ss 3 -i "$VID/experiments.mp4" -vframes 1 -q:v 3 "$VID/experiments.jpg"
 
 du -sh "$OUT" "$VID"/*.mp4 "$IMG"/*.jpg
