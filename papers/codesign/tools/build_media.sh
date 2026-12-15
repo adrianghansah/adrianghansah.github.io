@@ -51,9 +51,8 @@ img() {
 pdf_img hero.pdf                  overview     1600
 pdf_img ADAM.pdf                  adam_cad     900
 pdf_img VirtualLinks1.pdf         virtual_links 1100
-img humanoid_original.jpg         model_original 900
-img humanoid_extended.jpg         model_extended 900
 img gaittiles2.png                gait_tiles   1800
+# model_compare.jpg is cropped from Fig. 3 of the paper PDF (original vs augmented ADAM).
 img phase_plot.png                phase        1100
 eps_img convergence_new.eps       convergence  1200
 eps_img converged_lengths.eps     lengths      1100
