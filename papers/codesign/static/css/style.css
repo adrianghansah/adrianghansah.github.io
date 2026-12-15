@@ -193,7 +193,7 @@ figure.split {
 figure.split figcaption { grid-column: 1 / -1; margin-top: 0; }
 figure.split.equal > img {
   width: 100%;
-  aspect-ratio: 1200 / 1552;
+  height: 260px;
   object-fit: contain;
   object-position: center;
   background: #fff;
